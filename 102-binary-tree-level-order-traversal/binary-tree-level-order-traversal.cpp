@@ -11,33 +11,35 @@
  */
 class Solution {
 public:
-    int findlevel(TreeNode* root){
+    int level(TreeNode* root){
         if(root==NULL) return 0;
-        return 1+max(findlevel(root->left),findlevel(root->right));
+        return 1+max(level(root->left),level(root->right));
     }
-    void nthlevel(TreeNode* root ,int curr,int level,vector<int>&v){
+    void nthLevel(TreeNode* root,int curr,int level, vector<int> &v){
         if(root==NULL) return ;
-        if(curr==level) {
-            v.push_back(root->val);
+        if(curr==level){
+           v.push_back(root->val);
             return;
         }
-        nthlevel(root->left,curr+1,level,v);
-        nthlevel(root->right,curr+1,level,v);
+        nthLevel(root->left,curr+1,level,v);
+        nthLevel(root->right,curr+1,level,v);
     }
-    void lOrder(TreeNode* root,vector<vector<int>> &arr){
-        int n=findlevel(root);
-          for(int i = 1; i <= n; i++) {
+    void helper(TreeNode* root,vector<vector<int>> &ans){
+        int n=level(root);
+        for(int i=1;i<=n;i++){
             vector<int> v;
-            nthlevel(root, 1, i,v);
-            arr.push_back(v);
+            nthLevel(root,1,i,v);
+            ans.push_back(v);
             cout<<endl;
+
         }
     }
     vector<vector<int>> levelOrder(TreeNode* root) {
-        vector<vector<int>> arr;
-        lOrder(root,arr);
-       
-        return arr;
+        vector<vector<int>> ans;
+        helper(root,ans);
+        return ans;
+
         
     }
+
 };
