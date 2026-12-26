@@ -11,26 +11,55 @@
 class Solution {
 public:
     ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
-        int sum=0; int carry=0;
-        ListNode* dummy= new ListNode ();
-        ListNode *temp=dummy;
-        while(l1!=nullptr||l2!=nullptr||carry!=0){
-            sum=0;
-            if(l1!=nullptr){
-                sum+=l1->val;
-                l1=l1->next;
-            }
-            if(l2!=nullptr){
-                sum+=l2->val;
-                l2=l2->next;
-            }
-            sum+=carry;
-            carry=sum/10;
-            ListNode*node=new ListNode(sum%10);
-            temp->next=node;
-            temp=temp->next;
-        }
-        return dummy->next;
+        int sum=0,carry=0;
+        ListNode* t1=l1;
+        ListNode* t2=l2;
+        sum=(t1->val+t2->val)%10;
+        ListNode* head=new ListNode(sum);
+        ListNode* t3=head;
+        while(t1 && t2){
+            carry=(t1->val+t2->val+carry)/10;
+            t1=t1->next;
+            t2=t2->next;
+            if(t1 && t2){
+                sum=(t1->val+t2->val+carry)%10;
+                 ListNode* nn=new ListNode(sum);
+           
+            t3->next=nn;
+            t3=t3->next;
 
+            }
+            
+           
+
+        }
+        while(t1){
+            sum=(t1->val+carry)%10;
+            ListNode* nn=new ListNode(sum);
+            t3->next=nn;
+            t3=t3->next;
+            carry=(t1->val+carry)/10;
+            t1=t1->next;
+
+        
+        }
+         while(t2){
+            sum=(t2->val+carry)%10;
+            ListNode* nn=new ListNode(sum);
+            t3->next=nn;
+            t3=t3->next;
+            carry=(t2->val+carry)/10;
+            t2=t2->next;
+
+        
+        }
+        if(carry==1){
+            ListNode* nn=new ListNode(carry);
+
+            t3->next=nn;
+        }
+        return head;
+
+        
     }
 };
